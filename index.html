@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            background-color: #FFF9F5;
+            color: #4A4A4A;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* HEADER MESSAGE ABOVE GIFT */
+        .header-msg {
+            font-size: 1.8rem;
+            color: #C08497;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(192, 132, 151, 0.2);
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* GIFT BOX ANIMATION */
+        #gift-container {
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .gift-box {
+            font-size: 120px;
+            display: block;
+            animation: shake 0.5s infinite;
+        }
+
+        .click-hint {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #C08497;
+            opacity: 0.8;
+        }
+
+        /* SECRET CONTENT */
+        #secret-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .photo-frame {
+            width: 85%;
+            max-width: 400px;
+            border: 15px solid white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        /* SPACE CAT ANIMATION */
+        .image-circle {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #C08497;
+            box-shadow: 0 0 25px rgba(192, 132, 151, 0.4);
+            background: white;
+            animation: floatSpace 8s ease-in-out infinite;
+        }
+
+        .image-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ANIMATIONS */
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatSpace {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-15px, -30px) rotate(5deg); }
+        }
+
+        .white-out {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="white-out" id="flash"></div>
+
+    <div class="container">
+        <div id="gift-screen">
+            <h1 class="header-msg">Happy Valentine's Day</h1>
+            <div id="gift-container" onclick="explodeGift()">
+                <span class="gift-box">🎁</span>
+                <div class="click-hint">Click to open...</div>
+            </div>
+        </div>
+
+        <div id="secret-content">
+            <h1 style="font-weight: 300;">Happy Valentine's Day...</h1>
+            <img src="bird.jpg" alt="A Memory" class="photo-frame">
+            <h2>Dedicated for singles</h2>
+            <div class="image-circle">
+                <img src="cat.png" alt="Floating Surprise">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function explodeGift() {
+            // Confetti Blast
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 12,
+                spread: 160,
+                origin: { y: 0.6 },
+                colors: ['#C08497', '#F7AF9D', '#F7E3AF', '#FFFFFF']
+              });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+
+            // Transition
+            document.getElementById('gift-screen').style.display = 'none';
+            const flash = document.getElementById('flash');
+            const secret = document.getElementById('secret-content');
+
+            flash.style.opacity = '1';
+            
+            setTimeout(() => {
+                flash.style.opacity = '0';
+                secret.style.display = 'block';
+                setTimeout(() => {
+                    secret.style.opacity = '1';
+                }, 100);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
